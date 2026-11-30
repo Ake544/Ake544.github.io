@@ -94,6 +94,36 @@ document.getElementById('chatInput').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') sendMessage();
 });
 
+/* ── CERT CAROUSEL AUTO-SLIDE ───────────────────────────────── */
+function initCertCarousel() {
+  document.querySelectorAll('.cert-carousel').forEach(carousel => {
+    const track = carousel.querySelector('.cert-slide-track');
+    const dots = carousel.querySelectorAll('.cert-dot');
+    const slideCount = dots.length;
+    let currentIndex = 0;
+
+    function goToSlide(index) {
+      currentIndex = index;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentIndex);
+        dot.setAttribute('aria-current', i === currentIndex ? 'true' : 'false');
+      });
+    }
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => goToSlide(index));
+    });
+
+    // Auto-slide every 4 seconds
+    setInterval(() => {
+      goToSlide((currentIndex + 1) % slideCount);
+    }, 4000);
+  });
+}
+
+initCertCarousel();
+
 /* ── CONTACT FORM ───────────────────────────────────────────── */
 async function handleFormSubmit(e) {
     e.preventDefault ? e.preventDefault() : null;

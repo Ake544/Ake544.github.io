@@ -978,6 +978,64 @@ section {
     opacity: 0.7;
 }
 
+/* CERT CAROUSEL (auto-slide) */
+.cert-carousel {
+    position: relative;
+    overflow: hidden;
+}
+
+.cert-slide-track {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    transition: transform 0.6s ease;
+    will-change: transform;
+}
+
+.cert-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+}
+
+.cert-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.cert-carousel-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 3;
+}
+
+.cert-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cert-dot.active {
+    background: var(--accent);
+    width: 26px;
+    border-radius: 4px;
+}
+
+.cert-dot:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.7);
+}
+
 /* FLOATING CHATBOT */
 .chat-fab {
     position: fixed;
