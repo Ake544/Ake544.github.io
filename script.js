@@ -49,12 +49,12 @@ async function sendMessage() {
         });
         removeTyping();
         const data = await response.json();
-        const reply = data.reply || "Having trouble connecting right now. Please reach out directly at aklilwassie@email.com.";
+        const reply = data.reply || "Having trouble connecting right now. Please reach out directly at aklilwassie@gmail.com.";
         appendMessage('ai', reply);
         conversationHistory.push({ role: 'assistant', content: reply });
     } catch (e) {
         removeTyping();
-        appendMessage('ai', "Connection issue — feel free to reach out directly at aklilwassie@email.com.");
+        appendMessage('ai', "Connection issue — feel free to reach out directly at aklilwassie@gmail.com.");
     }
     sendBtn.disabled = false;
 }
